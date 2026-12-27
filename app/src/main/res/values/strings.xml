@@ -12,4 +12,14 @@
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
     <string name="delete_note_failed">Couldn\'t delete the note</string>
+
+    <string name="edit_note">Edit note</string>
+    <string name="back">Back</string>
+    <string name="title">Title</string>
+    <string name="description">Description</string>
+    <string name="title_required">A title is required</string>
+    <string name="save">Save</string>
+    <string name="update">Update</string>
+    <string name="save_note_failed">Couldn\'t save the note</string>
+    <string name="load_note_failed">Couldn\'t load this note</string>
 </resources>

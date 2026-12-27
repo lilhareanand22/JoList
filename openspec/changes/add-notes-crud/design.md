@@ -112,6 +112,8 @@ Add and edit share `NoteEditorScreen` and `NoteEditorViewModel`. An optional not
 - Draft text lives in `SavedStateHandle`, so it survives rotation and also the system killing the app in the background. The stored note is loaded into the draft only once, so rotation does not overwrite edits.
 - The title check runs in the ViewModel when Save or Update is tapped. The button stays enabled so that tapping it can explain what is missing.
 - A "saving" flag is set synchronously on the first valid tap and further taps are ignored, which prevents duplicate notes. The screen closes only after the write completes. If the write fails, the flag is cleared, the text is kept and a short message is shown.
+- If the note to edit cannot be read, or no longer exists, an error with Try again replaces the fields. Showing empty fields could lead the user to overwrite the note.
+- The editor's state is Compose state in the ViewModel, not a `StateFlow` as in the list, because text fields can lose characters when their text comes back late.
 
 ### Navigation Compose 2.10.2 with string routes
 

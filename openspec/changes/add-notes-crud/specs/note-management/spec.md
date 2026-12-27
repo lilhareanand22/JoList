@@ -134,3 +134,19 @@ The system SHALL keep the list on screen and show a short message when a confirm
 - **WHEN** the user confirms deleting a note and the deletion fails
 - **THEN** the note stays in the list
 - **AND** a short message says the note could not be deleted
+
+### Requirement: Failed save is reported
+The system SHALL stay on the add or edit screen with the user's text kept, and show a short message, when a note cannot be saved.
+
+#### Scenario: Saving fails
+- **WHEN** the user taps Save or Update with a valid title and the note cannot be stored
+- **THEN** the screen stays open with the same text and a short message says the note could not be saved
+- **AND** the user can tap Save or Update again
+
+### Requirement: Note cannot be opened
+The system SHALL show an error message with a Try again button in place of the edit fields when the chosen note cannot be read, so that empty fields never replace its content.
+
+#### Scenario: Reading the note fails
+- **WHEN** the user opens a note for editing and it cannot be read
+- **THEN** the screen says the note could not be loaded and shows a Try again button
+- **AND** the title field, description field and Update button are not shown

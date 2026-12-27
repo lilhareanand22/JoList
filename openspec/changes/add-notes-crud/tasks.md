@@ -25,12 +25,12 @@
 
 ## 4. Add and edit screen
 
-- [ ] 4.1 Create `NoteEditorViewModel` as a `@HiltViewModel` with the draft in `SavedStateHandle`, one-time loading of an existing note, title trimming and validation, insert or update, protection against repeated taps, and write-failure handling; verify with unit tests for each of these, including blank and whitespace-only titles
-- [ ] 4.2 Create `NoteEditorScreen` with title and description fields, a Save or Update button, a title error message that clears on valid input, a back button, and scrolling so fields stay reachable with the keyboard open; verify with UI tests for add mode, prefilled edit mode, and the title error appearing and clearing
+- [x] 4.1 Create `NoteEditorViewModel` as a `@HiltViewModel` with the draft in `SavedStateHandle`, one-time loading of an existing note, title trimming and validation, insert or update, protection against repeated taps, and write-failure handling; verify with unit tests for each of these, including blank and whitespace-only titles
+- [x] 4.2 Create `NoteEditorScreen` with title and description fields, a Save or Update button, a title error message that clears on valid input, a back button, and scrolling so fields stay reachable with the keyboard open; verify with UI tests for add mode, prefilled edit mode, and the title error appearing and clearing
 
 ## 5. Connect the screens
 
-- [ ] 5.1 Create `JotListNavHost` with the `notes` and `editor` routes, obtaining ViewModels with `hiltViewModel()`, use it in `MainActivity`, and remove the `Greeting` starter code and the two example tests; verify the app launches directly to the note list on an emulator
+- [x] 5.1 Create `JotListNavHost` with the `notes` and `editor` routes, obtaining ViewModels with `hiltViewModel()`, use it in `MainActivity`, and remove the `Greeting` starter code and the two example tests; verify the app launches directly to the note list on an emulator
 - [ ] 5.2 Write an end-to-end `@HiltAndroidTest` UI test on the in-memory database that adds a note, sees it in the list, edits it, sees the new content at the top, and deletes it; verify it passes on an emulator
 - [ ] 5.3 Add UI tests that going back from the add and edit screens saves nothing, and that typed text survives activity recreation; verify they pass on an emulator
 
