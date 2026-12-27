@@ -10,12 +10,12 @@
 
 ## 2. Note storage
 
-- [ ] 2.1 Create the `Note` entity, `NoteDao` (observe all sorted by `updatedAt DESC, id DESC`, get by id, insert, update, delete by id) and `NoteDatabase` version 1; verify the build generates `app/schemas/.../1.json`
-- [ ] 2.2 Write instrumented `NoteDaoTest` on an in-memory database covering insert, update without creating a second row, delete leaving other notes unchanged, sort order including ties, and the list flow re-emitting after each write; verify it passes on an emulator
-- [ ] 2.3 Create the `NoteRepository` interface and its Room implementation, which sets `updatedAt` on add and update; verify with a test using a controllable clock
-- [ ] 2.4 Create the Hilt `DatabaseModule` (single database, DAO, clock) and `RepositoryModule` (binds `NoteRepository`), plus a test module that replaces `DatabaseModule` with an in-memory database; verify with a `@HiltAndroidTest` that an injected repository saves and returns a note
-- [ ] 2.5 Write an instrumented test that a note written to a file-based database is still there after closing and reopening it; verify it passes on an emulator
-- [ ] 2.6 Set `android:allowBackup="false"` and remove `backup_rules.xml`, `data_extraction_rules.xml` and their manifest attributes; verify the merged debug manifest shows backup off and no `INTERNET` permission
+- [x] 2.1 Create the `NoteEntity` table class, `NoteDao` (observe all sorted by `updatedAt DESC, id DESC`, get by id, insert, update, delete by id) and `NoteDatabase` version 1; verify the build generates `app/schemas/.../1.json`
+- [x] 2.2 Write instrumented `NoteDaoTest` on an in-memory database covering insert, update without creating a second row, delete leaving other notes unchanged, sort order including ties, and the list flow re-emitting after each write; verify it passes on an emulator
+- [x] 2.3 Create the plain `Note` model and `NoteRepository` interface in `domain`, and `RoomNoteRepository` in `data`, which converts `NoteEntity` to `Note` and sets `updatedAt` on add and update; verify with a test using a controllable clock
+- [x] 2.4 Create the Hilt `DatabaseModule` (single database, DAO, clock) and `RepositoryModule` (binds `NoteRepository`), plus a test module that replaces `DatabaseModule` with an in-memory database; verify with a `@HiltAndroidTest` that an injected repository saves and returns a note
+- [x] 2.5 Write an instrumented test that a note written to a file-based database is still there after closing and reopening it; verify it passes on an emulator
+- [x] 2.6 Set `android:allowBackup="false"` and remove `backup_rules.xml`, `data_extraction_rules.xml` and their manifest attributes; verify the merged debug manifest shows backup off and no `INTERNET` permission
 
 ## 3. Note list screen
 

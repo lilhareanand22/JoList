@@ -42,7 +42,7 @@ None.
 
 ## Impact
 
-- **Code**: `MainActivity.kt` is reworked. New data, list and editor code is added under `com.example.jotlist`. The existing theme is reused.
+- **Code**: `MainActivity.kt` is reworked. New domain, data, list and editor code is added under `com.example.jotlist`. The existing theme is reused.
 - **Dependencies**: Adds Room, Hilt (dependency injection), KSP (the code generator both use), Navigation Compose, Lifecycle ViewModel for Compose, and the Hilt and coroutines test libraries.
 - **Manifest**: Registers an application class and disables app backup. No permissions are added.
 - **Data**: Introduces the app's first database. There is no existing data to migrate.

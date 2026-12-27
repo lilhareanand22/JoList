@@ -19,7 +19,7 @@ See proposal.md for motivation. The project is an unmodified Android Studio Comp
 
 **Non-Goals:**
 
-- Multiple modules or a domain layer.
+- Multiple modules, or use case classes that would only pass calls on to the repository.
 - Preparing for the later features (search, colours, reminders, sync) ahead of need.
 - Custom visual design beyond the existing Material 3 theme.
 
@@ -31,12 +31,20 @@ See proposal.md for motivation. The project is an unmodified Android Studio Comp
 com.example.jotlist
   JotListApplication.kt     Hilt application class
   MainActivity.kt           Hilt entry point: theme + navigation host
-  data/                     Note, NoteDao, NoteDatabase, NoteRepository
+  domain/model/             Note
+  domain/repository/        NoteRepository (interface)
+  data/                     NoteEntity, NoteDao, NoteDatabase, Clock, RoomNoteRepository
   di/                       DatabaseModule, RepositoryModule
   ui/JotListNavHost.kt      routes
   ui/list/                  NoteListScreen, NoteListViewModel
   ui/editor/                NoteEditorScreen, NoteEditorViewModel
 ```
+
+### Domain layer
+
+`Note` and the `NoteRepository` interface live in `domain`, which is plain Kotlin with no Android, Room or Hilt imports. `RoomNoteRepository` stays in `data` because it depends on Room; placing it in `domain` would make the domain depend on the database. `data` and `ui` depend on `domain`, never the reverse, and `ui` does not use `data` classes.
+
+The Room table is a separate `NoteEntity`, which `RoomNoteRepository` converts to `Note`. A single shared class would be shorter but would put Room annotations in the domain.
 
 ### Tech stack
 
@@ -44,9 +52,9 @@ com.example.jotlist
 |---|---|---|---|
 | Language | Kotlin (built into AGP) | 2.2.10 | In project |
 | Build | Gradle / Android Gradle Plugin | 9.6.0 / 9.5.3 | In project |
-| Android versions | minSdk 24, target and compile SDK 37 | - | In project |
-| UI | Jetpack Compose with Material 3 | BOM 2026.02.01 | In project |
-| Architecture | MVVM with a repository | - | New |
+| Android versions | minSdk 24, target SDK 37, compile SDK 37.1 | - | In project |
+| UI | Jetpack Compose with Material 3 | BOM 2026.12.00 | In project |
+| Architecture | MVVM with a domain layer and repository | - | New |
 | Screen state | Lifecycle ViewModel, StateFlow | 2.11.1 | Partly in project |
 | Dependency injection | Hilt | 2.61 | New |
 | Hilt with Compose | `androidx.hilt:hilt-lifecycle-viewmodel-compose` | 1.4.0 | New |
@@ -76,7 +84,7 @@ Room needs KSP to generate code. Google's AGP 9 guidance asks for KSP 2.3.6 or l
 
 ### Data model
 
-Table `notes`:
+Table `notes`, defined by `NoteEntity`:
 
 | Column | Type | Notes |
 |---|---|---|
