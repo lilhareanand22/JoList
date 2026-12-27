@@ -19,9 +19,9 @@
 
 ## 3. Note list screen
 
-- [ ] 3.1 Create `NoteListViewModel` as a `@HiltViewModel` with loading, empty and content states and a delete action; verify with unit tests using a fake repository
-- [ ] 3.2 Create `NoteListScreen` with an Add button, rows showing the title and a shortened description, Edit and Delete icon buttons with content descriptions, and the "no notes yet" message, with all text in `strings.xml`; verify with Compose UI tests for the empty and filled lists and for tapping a row or its Edit button
-- [ ] 3.3 Add the "Delete this note?" dialog with Cancel and Delete, keeping the pending note id across rotation; verify with UI tests that Delete removes only that note, that Cancel and dismissing keep it, and that the dialog survives activity recreation
+- [x] 3.1 Create `NoteListViewModel` as a `@HiltViewModel` with loading, empty, content and error states, a retry action, and a delete action that reports failures as one-time events; verify with unit tests using a fake repository
+- [x] 3.2 Create `NoteListScreen` with an Add button, rows showing the title and a shortened description, Edit and Delete icon buttons with content descriptions, the "no notes yet" message, and the load error message with a Try again button, with all text in `strings.xml`; verify with Compose UI tests for the empty, filled and error lists, for Try again, and for tapping a row or its Edit button
+- [x] 3.3 Add the "Delete this note?" dialog with Cancel and Delete, keeping the pending note id across rotation, and a snackbar when a delete fails; verify with UI tests that Delete removes only that note, that Cancel and dismissing keep it, that the dialog survives activity recreation, and that a failed delete shows the message and keeps the note
 
 ## 4. Add and edit screen
 

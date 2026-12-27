@@ -110,3 +110,27 @@ The system SHALL ask "Delete this note?" with Cancel and Delete buttons when the
 #### Scenario: Cancel deletion
 - **WHEN** the user chooses Delete on a note and taps Cancel or dismisses the confirmation
 - **THEN** the note stays in the list unchanged
+
+### Requirement: Notes cannot be loaded
+The system SHALL show an error message with a Try again button in place of the list when saved notes cannot be read, and SHALL NOT present this as having no notes.
+
+#### Scenario: Reading notes fails
+- **WHEN** the user opens the list and the saved notes cannot be read
+- **THEN** the screen says the notes could not be loaded and shows a Try again button
+- **AND** the "no notes yet" message is not shown
+
+#### Scenario: Trying again succeeds
+- **WHEN** the user taps Try again and the notes can now be read
+- **THEN** the list is shown
+
+#### Scenario: Trying again fails
+- **WHEN** the user taps Try again and the notes still cannot be read
+- **THEN** the error message and Try again button stay on screen
+
+### Requirement: Failed deletion is reported
+The system SHALL keep the list on screen and show a short message when a confirmed deletion fails.
+
+#### Scenario: Deleting fails
+- **WHEN** the user confirms deleting a note and the deletion fails
+- **THEN** the note stays in the list
+- **AND** a short message says the note could not be deleted

@@ -19,7 +19,7 @@ See proposal.md for motivation. The project is an unmodified Android Studio Comp
 
 **Non-Goals:**
 
-- Multiple modules, or use case classes that would only pass calls on to the repository.
+- Multiple modules, or use case classes. ViewModels call `NoteRepository` directly to keep the app simple.
 - Preparing for the later features (search, colours, reminders, sync) ahead of need.
 - Custom visual design beyond the existing Material 3 theme.
 
@@ -100,6 +100,10 @@ The list query sorts by `updatedAt DESC, id DESC`; the id breaks ties. The datab
 The DAO returns the list as a `Flow`, which Room re-emits after every write. `NoteListViewModel` exposes it as a `StateFlow` and the screen collects it with lifecycle awareness. Reloading manually after each action was rejected because every new write path would have to remember to do it.
 
 List state distinguishes "loading" from "empty", so the "no notes yet" message does not flash at startup.
+
+### List errors
+
+A failed read becomes an `Error` list state, because there is no list to show. `retry()` starts a new read; the error stays visible until it succeeds. A failed delete is sent separately as a one-time event and shown in a snackbar, because making it a state would hide notes that are still fine. Without this handling, either failure would crash the app.
 
 ### One editor screen for add and edit
 

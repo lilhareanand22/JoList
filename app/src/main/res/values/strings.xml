@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">JotList</string>
+
+    <string name="add_note">Add note</string>
+    <string name="edit_note_named">Edit %1$s</string>
+    <string name="delete_note_named">Delete %1$s</string>
+    <string name="no_notes_yet">No notes yet</string>
+    <string name="load_notes_failed">Couldn\'t load your notes</string>
+    <string name="try_again">Try again</string>
+
+    <string name="delete_note_question">Delete this note?</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="delete_note_failed">Couldn\'t delete the note</string>
 </resources>
