@@ -45,11 +45,17 @@ class NotesViewModel @Inject constructor(
 
     fun onDismissDialog() = _uiState.update { it.copy(editingNote = null) }
 
-    fun onSaveClick(title: String, description: String) {
+    fun onSaveClick(title: String, description: String, notes: String) {
         val note = _uiState.value.editingNote ?: return
         onDismissDialog()
         viewModelScope.launch {
-            saveNoteUseCase(note.copy(title = title.trim(), description = description.trim()))
+            saveNoteUseCase(
+                note.copy(
+                    title = title.trim(),
+                    description = description.trim(),
+                    notes = notes.trim()
+                )
+            )
         }
     }
 

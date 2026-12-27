@@ -27,6 +27,7 @@ com.example.jotlist
 │   ├── NoteEntity.kt            Room table and mappers
 │   ├── NoteDao.kt               Database queries
 │   ├── NoteDatabase.kt
+│   ├── Migrations.kt            Database upgrade steps
 │   └── NoteRepositoryImpl.kt    Implements NoteRepository
 ├── di
 │   └── AppModule.kt             Provides the database and repository
@@ -87,6 +88,17 @@ If you finish early, write one ViewModel test with a fake repository.
 
 1. Tapping the bin calls `onDeleteClick` → `DeleteNoteUseCase` → `NoteDao.delete`.
 2. Room emits the new list, and the note disappears.
+
+## Database migration
+
+Version 2 adds an optional `notes` field. Existing records are kept.
+
+1. Add the field to `Note` and `NoteEntity`, with `@ColumnInfo(defaultValue = "")`.
+2. Change `version = 1` to `version = 2` in `NoteDatabase`.
+3. Write `MIGRATION_1_2` with `ALTER TABLE notes ADD COLUMN notes TEXT NOT NULL DEFAULT ''`.
+4. Register it with `.addMigrations(MIGRATION_1_2)` in `AppModule`.
+
+`app/schemas` holds one JSON file per database version. Commit these files.
 
 ## SOLID
 

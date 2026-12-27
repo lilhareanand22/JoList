@@ -2,6 +2,7 @@ package com.example.jotlist.ui.notes
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -71,7 +72,12 @@ private fun NoteList(notes: List<Note>, onEdit: (Note) -> Unit, onDelete: (Note)
     LazyColumn(modifier = Modifier.fillMaxSize()) {
         items(notes, key = { it.id }) { note ->
             ListItem(
-                supportingContent = { Text(note.description) },
+                supportingContent = {
+                    Column {
+                        Text(note.description)
+                        if (note.notes.isNotEmpty()) Text(note.notes)
+                    }
+                },
                 trailingContent = {
                     IconButton(onClick = { onDelete(note) }) {
                         Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.delete_note))

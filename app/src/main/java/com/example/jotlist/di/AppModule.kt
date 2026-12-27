@@ -2,6 +2,7 @@ package com.example.jotlist.di
 
 import android.content.Context
 import androidx.room.Room
+import com.example.jotlist.data.MIGRATION_1_2
 import com.example.jotlist.data.NoteDatabase
 import com.example.jotlist.data.NoteRepositoryImpl
 import com.example.jotlist.domain.NoteRepository
@@ -19,7 +20,9 @@ object AppModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): NoteDatabase =
-        Room.databaseBuilder(context, NoteDatabase::class.java, "jotlist.db").build()
+        Room.databaseBuilder(context, NoteDatabase::class.java, "jotlist.db")
+            .addMigrations(MIGRATION_1_2)
+            .build()
 
     @Provides
     @Singleton

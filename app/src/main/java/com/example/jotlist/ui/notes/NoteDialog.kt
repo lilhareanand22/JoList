@@ -18,11 +18,12 @@ import com.example.jotlist.domain.Note
 @Composable
 fun NoteDialog(
     note: Note,
-    onSave: (title: String, description: String) -> Unit,
+    onSave: (title: String, description: String, notes: String) -> Unit,
     onDismiss: () -> Unit
 ) {
     var title by rememberSaveable { mutableStateOf(note.title) }
     var description by rememberSaveable { mutableStateOf(note.description) }
+    var notes by rememberSaveable { mutableStateOf(note.notes) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -42,10 +43,15 @@ fun NoteDialog(
                     onValueChange = { description = it },
                     label = { Text(stringResource(R.string.description)) }
                 )
+                OutlinedTextField(
+                    value = notes,
+                    onValueChange = { notes = it },
+                    label = { Text(stringResource(R.string.notes_optional)) }
+                )
             }
         },
         confirmButton = {
-            TextButton(onClick = { onSave(title, description) }, enabled = title.isNotBlank()) {
+            TextButton(onClick = { onSave(title, description, notes) }, enabled = title.isNotBlank()) {
                 Text(stringResource(R.string.save))
             }
         },

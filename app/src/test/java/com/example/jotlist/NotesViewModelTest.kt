@@ -35,19 +35,27 @@ class NotesViewModelTest {
     @Test
     fun `add saves a trimmed note and closes the dialog`() {
         viewModel.onAddClick()
-        viewModel.onSaveClick(" Milk ", "2 litres")
+        viewModel.onSaveClick(" Milk ", "2 litres", "")
 
         assertEquals(listOf(Note(1, "Milk", "2 litres")), viewModel.uiState.value.notes)
         assertNull(viewModel.uiState.value.editingNote)
     }
 
     @Test
+    fun `optional notes are saved trimmed`() {
+        viewModel.onAddClick()
+        viewModel.onSaveClick("Milk", "", " Buy today ")
+
+        assertEquals("Buy today", viewModel.uiState.value.notes.first().notes)
+    }
+
+    @Test
     fun `edit changes the existing note`() {
         viewModel.onAddClick()
-        viewModel.onSaveClick("Milk", "")
+        viewModel.onSaveClick("Milk", "", "")
 
         viewModel.onEditClick(viewModel.uiState.value.notes.first())
-        viewModel.onSaveClick("Bread", "Brown")
+        viewModel.onSaveClick("Bread", "Brown", "")
 
         assertEquals(listOf(Note(1, "Bread", "Brown")), viewModel.uiState.value.notes)
     }
@@ -55,7 +63,7 @@ class NotesViewModelTest {
     @Test
     fun `delete removes the note`() {
         viewModel.onAddClick()
-        viewModel.onSaveClick("Milk", "")
+        viewModel.onSaveClick("Milk", "", "")
 
         viewModel.onDeleteClick(viewModel.uiState.value.notes.first())
 

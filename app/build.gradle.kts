@@ -37,6 +37,11 @@ android {
     }
 }
 
+ksp {
+    // Room saves each database version here, so you can compare them.
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
