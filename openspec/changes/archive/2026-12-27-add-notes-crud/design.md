@@ -8,7 +8,7 @@ See proposal.md for motivation. The project is an unmodified Android Studio Comp
 - AGP 9.5.3 with its built-in Kotlin support (2.2.10), Gradle 9.6.0, Compose BOM 2026.02.01, minSdk 24, compile/target SDK 37. The configuration cache is on.
 - No database, dependency injection, navigation, ViewModel or annotation processing setup.
 - `android:allowBackup="true"`, with sample backup rules that exclude nothing, so app data would be eligible for cloud backup.
-- Release builds run code optimization on the `androidx`, `kotlin` and `kotlinx` packages.
+- The template limited release code optimization to the `androidx`, `kotlin` and `kotlinx` packages (see Release optimization).
 
 ## Goals / Non-Goals
 
@@ -126,6 +126,10 @@ The Edit and Delete options are icon buttons on each row, with content descripti
 ### Backup disabled
 
 Set `android:allowBackup="false"` and remove the two sample backup rule files and their manifest attributes. Excluding only the database through rules was considered, but the app stores nothing else worth backing up.
+
+### Release optimization
+
+Release builds optimize the whole app, which is the default. The template's `packageScope` limit was removed because it crashed the app at launch: the optimizer moved a Kotlin class away from a parent class that is only visible inside its own package. Debug builds and the automated tests are not optimized, so every release build must be tried on a device before it is published.
 
 ### Tests
 

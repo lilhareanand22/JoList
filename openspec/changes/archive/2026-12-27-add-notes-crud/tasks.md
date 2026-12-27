@@ -31,11 +31,11 @@
 ## 5. Connect the screens
 
 - [x] 5.1 Create `JotListNavHost` with the `notes` and `editor` routes, obtaining ViewModels with `hiltViewModel()`, use it in `MainActivity`, and remove the `Greeting` starter code and the two example tests; verify the app launches directly to the note list on an emulator
-- [ ] 5.2 Write an end-to-end `@HiltAndroidTest` UI test on the in-memory database that adds a note, sees it in the list, edits it, sees the new content at the top, and deletes it; verify it passes on an emulator
-- [ ] 5.3 Add UI tests that going back from the add and edit screens saves nothing, and that typed text survives activity recreation; verify they pass on an emulator
+- [x] 5.2 Write an end-to-end `@HiltAndroidTest` UI test on the in-memory database that adds a note, sees it in the list, edits it, sees the new content at the top, and deletes it; verify it passes on an emulator
+- [x] 5.3 Add UI tests that going back from the add and edit screens saves nothing, and that typed text survives activity recreation; verify they pass on an emulator
 
 ## 6. Integration checks
 
-- [ ] 6.1 Run `./gradlew :app:lintDebug :app:testDebugUnitTest :app:connectedDebugAndroidTest` and confirm all pass with no new lint errors
-- [ ] 6.2 On an emulator in airplane mode, add, edit and delete notes, then force-stop and reopen the app; confirm the remaining notes, their content and their order are unchanged
-- [ ] 6.3 Build the release variant, sign the APK with the local debug key for testing only, install it, and confirm adding, editing and deleting work with code optimization on
+- [x] 6.1 Run `./gradlew :app:lintDebug :app:testDebugUnitTest :app:connectedDebugAndroidTest` and confirm all pass with no new lint errors
+- [x] 6.2 On an emulator in airplane mode, add, edit and delete notes, then force-stop and reopen the app; confirm the remaining notes, their content and their order are unchanged
+- [x] 6.3 Build the release variant, sign the APK with the local debug key for testing only, install it, and confirm adding, editing and deleting work with code optimization on
