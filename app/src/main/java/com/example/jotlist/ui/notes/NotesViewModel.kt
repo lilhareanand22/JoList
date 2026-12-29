@@ -8,9 +8,12 @@ import com.example.jotlist.domain.usecase.GetNotesUseCase
 import com.example.jotlist.domain.usecase.SaveNoteUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -30,6 +33,10 @@ class NotesViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(NotesUiState())
     val uiState: StateFlow<NotesUiState> = _uiState.asStateFlow()
+
+    // One-time event: emitted after a note is deleted so the screen can show a snackbar.
+    private val _noteDeleted = Channel<Unit>(Channel.BUFFERED)
+    val noteDeleted: Flow<Unit> = _noteDeleted.receiveAsFlow()
 
     init {
         viewModelScope.launch {
@@ -54,6 +61,9 @@ class NotesViewModel @Inject constructor(
     }
 
     fun onDeleteClick(note: Note) {
-        viewModelScope.launch { deleteNoteUseCase(note) }
+        viewModelScope.launch {
+            deleteNoteUseCase(note)
+            _noteDeleted.send(Unit)
+        }
     }
 }
